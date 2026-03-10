@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Spin Wheel</title>
+
+<style>
+
+body{
+    text-align:center;
+    font-family:Arial;
+}
+
+canvas{
+    margin-top:20px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:18px;
+    margin:10px;
+}
+
+</style>
+
+</head>
+<body>
+
+<h2>Spin Wheel</h2>
+
+<canvas id="wheel" width="400" height="400"></canvas>
+
+<br>
+
+<button onclick="spin()">SPIN</button>
+<button onclick="stopWheel()">STOP</button>
+
+<script>
+
+let canvas = document.getElementById("wheel");
+let ctx = canvas.getContext("2d");
+
+let parts = ["A","B","C","D","E"];
+
+let angle = 0;
+let spinning = false;
+let speed = 0;
+let stopAt = 0;
+
+function drawWheel(){
+
+    let arc = 2*Math.PI/parts.length;
+
+    for(let i=0;i<parts.length;i++){
+
+        ctx.beginPath();
+
+        ctx.fillStyle = i%2==0 ? "cyan":"orange";
+
+        ctx.moveTo(200,200);
+
+        ctx.arc(200,200,150,angle+i*arc,angle+(i+1)*arc);
+
+        ctx.fill();
+
+        ctx.stroke();
+    }
+
+    // arrow
+    ctx.fillStyle="red";
+
+    ctx.beginPath();
+
+    ctx.moveTo(200,10);
+    ctx.lineTo(190,40);
+    ctx.lineTo(210,40);
+
+    ctx.fill();
+}
+
+function update(){
+
+    if(spinning){
+
+        angle += speed;
+
+        if(angle >= stopAt){
+
+            spinning=false;
+            speed=0;
+
+        }
+
+    }
+
+    ctx.clearRect(0,0,400,400);
+
+    drawWheel();
+
+    requestAnimationFrame(update);
+}
+
+function spin(){
+
+    spinning=true;
+
+    speed=0.1;
+
+    stopAt = angle + 10 + Math.random()*10;
+
+}
+
+function stopWheel(){
+
+    stopAt = angle + Math.random()*5 + 5;
+
+}
+
+drawWheel();
+
+update();
+
+</script>
+
+</body>
+</html>
